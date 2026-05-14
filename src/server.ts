@@ -5,6 +5,7 @@ import express, {
 } from "express";
 
 import { Pool } from "pg";
+import config from "./config";
 
 const app: Application = express();
 const port = 5000;
@@ -15,10 +16,8 @@ app.use(express.urlencoded({ extended: true })); //extended holo nested data ke 
 
 //connection db config
 const pool = new Pool({
-  connectionString:
-    "postgresql://neondb_owner:npg_d91ZXaMbIqsL@ep-polished-fog-aqreex63.c-8.us-east-1.aws.neon.tech/neondb?sslmode=require",
+  connectionString: config.connectionString,
 });
-
 // db init
 
 const initDb = async () => {
