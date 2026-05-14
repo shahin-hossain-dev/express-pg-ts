@@ -47,7 +47,7 @@ app.get("/", (req: Request, res: Response) => {
   res.status(200).json({ message: "Express Server", author: "Next Level" });
 });
 
-app.post("/", async (req: Request, res: Response) => {
+app.post("/api/users", async (req: Request, res: Response) => {
   //   console.log(req.body);
 
   const { name, age, password, email } = req.body;
@@ -63,13 +63,60 @@ app.post("/", async (req: Request, res: Response) => {
     );
 
     res.status(201).json({
+      success: true,
       message: "Created Successfully",
       data: result.rows[0],
     });
   } catch (error: any) {
     res.status(500).json({
+      success: false,
       message: error.message,
       error: error,
+    });
+  }
+});
+
+app.get("/api/users", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(`
+    SELECT * FROM users
+    `);
+
+    res.status(200).json({
+      success: true,
+      message: "Data Successfully retrive",
+      data: result.rows,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      data: error,
+    });
+  }
+});
+
+app.get("/api/users/:id", async (req: Request, res: Response) => {
+  const { id } = req.params;
+
+  try {
+    const result = await pool.query(
+      `
+    SELECT * FROM users WHERE id=$1
+    `,
+      [id],
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Data Successfully retrived",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      data: error,
     });
   }
 });
