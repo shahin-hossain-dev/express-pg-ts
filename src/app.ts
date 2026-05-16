@@ -3,7 +3,8 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import { initDb, pool } from "./db";
+import { pool } from "./db";
+import { userRoutes } from "./modules/user/user.routes";
 
 const app: Application = express();
 
@@ -15,34 +16,7 @@ app.get("/", (req: Request, res: Response) => {
   res.status(200).json({ message: "Express Server", author: "Next Level" });
 });
 
-app.post("/api/users", async (req: Request, res: Response) => {
-  //   console.log(req.body);
-
-  const { name, age, password, email } = req.body;
-
-  try {
-    const result = await pool.query(
-      `
-    INSERT INTO users(name, age, email, password)
-    VALUES ($1, $2, $3, $4)
-    RETURNING *
-    `,
-      [name, age, email, password],
-    );
-
-    res.status(201).json({
-      success: true,
-      message: "Created Successfully",
-      data: result.rows[0],
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-      error: error,
-    });
-  }
-});
+app.use("/api/users", userRoutes);
 
 app.get("/api/users", async (req: Request, res: Response) => {
   try {
