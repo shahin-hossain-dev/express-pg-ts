@@ -14,7 +14,7 @@ export const initDb = async () => {
         id SERIAL PRIMARY KEY,
         name VARCHAR(20),
         email VARCHAR(20) UNIQUE NOT NULL ,
-        password VARCHAR(20) NOT NULL,
+        password TEXT NOT NULL,
         age INT,
         is_active BOOLEAN DEFAULT true,
         
