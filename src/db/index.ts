@@ -24,7 +24,7 @@ export const initDb = async () => {
         `);
 
     await pool.query(`
-    CREATE TABLE IF NOT EXISTS profiles(
+    CREATE TABLE IF NOT EXISTS profile(
     id SERIAL PRIMARY KEY,
     user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
     bio TEXT,
@@ -34,7 +34,6 @@ export const initDb = async () => {
 
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW()
-    
     )
     `);
     console.log("database connected successfully");

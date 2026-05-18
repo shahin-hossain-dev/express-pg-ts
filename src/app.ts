@@ -3,8 +3,9 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import { pool } from "./db";
+
 import { userRoutes } from "./modules/user/user.routes";
+import { profileRoutes } from "./modules/profile/profile.routes";
 
 const app: Application = express();
 
@@ -17,5 +18,6 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/api/users", userRoutes);
+app.use("/api/profile", profileRoutes);
 
 export default app;
